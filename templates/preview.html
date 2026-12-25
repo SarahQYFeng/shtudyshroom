@@ -1,0 +1,31 @@
+{% extends "layout.html" %}
+
+{% block title %}Preview · Study Room{% endblock %}
+
+{% block head %}
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+                "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+            }
+        }
+    </script>
+{% endblock %}
+
+{% block content %}
+    <section class="preview-page">
+        <div class="card">
+            <h1>Scene preview</h1>
+            <p class="preview-actions">
+                <button type="button" data-plots="1">1 plot</button>
+                <button type="button" data-plots="3">3 plots</button>
+                <button type="button" data-plots="4">4 plots</button>
+                <button type="button" data-plots="9">9 plots</button>
+                <button type="button" id="download-preview">Download PNG</button>
+            </p>
+        </div>
+        <canvas id="garden-canvas" aria-label="Preview garden"></canvas>
+    </section>
+    <script type="module" src="{{ url_for('static', filename='preview.js') }}"></script>
+{% endblock %}

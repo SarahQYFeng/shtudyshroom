@@ -1,0 +1,20 @@
+{% extends "layout.html" %}
+
+{% block title %}Welcome · Study Room{% endblock %}
+
+{% block content %}
+    <section class="card">
+        <h1>Welcome</h1>
+        <p class="color-line">
+            <span class="swatch" style="background: {{ profile.color }}"></span>
+            Avatar color
+        </p>
+        <form action="/welcome" method="post" class="stack">
+            <label>
+                Name
+                <input name="name" type="text" maxlength="24" placeholder="{{ profile.name }}">
+            </label>
+            <button type="submit">Continue</button>
+        </form>
+    </section>
+{% endblock %}

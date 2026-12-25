@@ -1,0 +1,16 @@
+{% extends "layout.html" %}
+
+{% block title %}Apology · Study Room{% endblock %}
+
+{% block content %}
+    <section class="card">
+        <h1>{{ code }}</h1>
+        <p>{{ message }}</p>
+        {% if return_url %}
+            <form action="{{ return_url }}" method="get">
+                <button type="submit">Return to room</button>
+            </form>
+        {% endif %}
+        <p><a href="/">Back home</a></p>
+    </section>
+{% endblock %}

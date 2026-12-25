@@ -1,0 +1,57 @@
+{% extends "layout.html" %}
+
+{% block title %}Home · Study Room{% endblock %}
+
+{% block content %}
+    <section class="card">
+        <h2>Start a room</h2>
+        {% if active_room %}
+            <form action="/r/{{ active_room.invite_code }}" method="get">
+                <button type="submit">Return to room</button>
+            </form>
+        {% else %}
+            <form action="/rooms" method="post">
+                <button type="submit">Create room</button>
+            </form>
+        {% endif %}
+        {% if pending_rooms %}
+            <ul>
+                {% for room in pending_rooms %}
+                    <li><a href="/r/{{ room.invite_code }}">Open Summary to make the snapshot</a></li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    </section>
+
+    <section class="card">
+        <h2>Snapshots</h2>
+        {% if snapshots %}
+            <div class="snapshot-grid">
+                {% for snapshot in snapshots %}
+                    <article class="snapshot-card">
+                        <img
+                            src="{{ url_for('snapshot_png', invite_code=snapshot.invite_code) }}"
+                            alt="Saved garden snapshot"
+                        >
+                        <p></p>
+                        <time class="snapshot-date" data-ts="{{ snapshot.started_at }}"></time>
+                        <span>Studied for: {{ snapshot.duration_label }}</span>
+                    </article>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p>No snapshots yet.</p>
+        {% endif %}
+    </section>
+    <script>
+        document.querySelectorAll(".snapshot-date").forEach(function (node) {
+            const date = new Date(Number(node.dataset.ts) * 1000);
+            const year = date.getFullYear();
+            const month = String(date.getMonth() + 1).padStart(2, "0");
+            const day = String(date.getDate()).padStart(2, "0");
+            const label = year + "-" + month + "-" + day;
+            node.textContent = label;
+            node.dateTime = label;
+        });
+    </script>
+{% endblock %}

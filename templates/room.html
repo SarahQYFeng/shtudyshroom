@@ -1,0 +1,137 @@
+{% extends "layout.html" %}
+
+{% block title %}Room · Study Room{% endblock %}
+
+{% block body_class %}{% if view == "session" %}session-page{% endif %}{% endblock %}
+
+{% block head %}
+    {% if view == "session" or (view == "summary" and not has_snapshot) %}
+        <script type="importmap">
+            {
+                "imports": {
+                    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+                    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+                }
+            }
+        </script>
+    {% endif %}
+{% endblock %}
+
+{% block content %}
+    <div
+        id="room-data"
+        hidden
+        data-invite="{{ invite_code }}"
+        data-view="{{ view }}"
+        data-profile="{{ profile.id }}"
+        data-now="{{ server_now }}"
+        data-deadline="{{ deadline }}"
+        data-time-left="{{ time_left }}"
+        data-phase-duration="{{ phase_duration }}"
+        data-round-index="{{ round_index }}"
+        data-is-focus="{{ '1' if is_focus else '0' }}"
+        data-has-snapshot="{{ '1' if has_snapshot else '0' }}"
+        data-garden='{{ garden | tojson }}'
+    ></div>
+
+    {% if view == "lobby" %}
+        <section class="card">
+            <h1>Lobby</h1>
+            <p>
+                Invite:
+                <a id="invite-link" href="/r/{{ invite_code }}">{{ request.url_root }}r/{{ invite_code }}</a>
+                <button type="button" id="copy-link">Copy link</button>
+            </p>
+            <p>Automatic start in <span id="lobby-countdown">--:--</span></p>
+            {% if room.selected_end_at %}
+                <p>Selected end time: <span class="local-time" data-ts="{{ room.selected_end_at }}"></span></p>
+            {% else %}
+                <p>No end time selected. Default plan is 100 minutes.</p>
+            {% endif %}
+
+            <ul id="member-list">
+                {% for member in members %}
+                    <li>
+                        <span class="swatch" style="background: {{ member.color }}"></span>
+                        <span class="member-name{% if member.is_host %} is-host{% endif %}{% if member.profile_id == profile.id %} is-self{% endif %}">{{ member.name }}</span>
+                        · <span class="member-status {% if member.online %}is-online{% else %}is-offline{% endif %}">{% if member.online %}online{% else %}offline{% endif %}</span>
+                    </li>
+                {% endfor %}
+            </ul>
+
+            {% if profile.id == room.host_profile_id %}
+                <form action="/r/{{ invite_code }}/settings" method="post" class="stack">
+                    <label>
+                        End time
+                        <select name="end_at" id="end-at">
+                            {% for option in options %}
+                                <option value="{{ option }}" {% if room.selected_end_at == option %}selected{% endif %}></option>
+                            {% endfor %}
+                        </select>
+                    </label>
+                    <button type="submit">Save end time</button>
+                </form>
+                <form action="/r/{{ invite_code }}/start" method="post">
+                    <button type="submit" {% if not room.selected_end_at %}disabled{% endif %}>Start</button>
+                </form>
+            {% endif %}
+            <form action="/r/{{ invite_code }}/exit" method="post">
+                <button type="submit">Exit</button>
+            </form>
+        </section>
+    {% elif view == "session" %}
+        <section class="session-stage">
+            <canvas id="garden-canvas" aria-label="Mushroom garden"></canvas>
+            <aside class="card hud">
+                <div class="timer">
+                    <svg viewBox="0 0 120 120" aria-hidden="true">
+                        <circle class="timer-track" cx="60" cy="60" r="52"></circle>
+                        <circle class="timer-progress" id="timer-progress" cx="60" cy="60" r="52"></circle>
+                    </svg>
+                    <div class="timer-readout">
+                        <p id="phase-label">{% if is_focus %}Focus{% else %}Break{% endif %} #{{ round_index }}</p>
+                        <p id="remaining-label">--:--</p>
+                    </div>
+                </div>
+                <ul id="member-list">
+                    {% for member in members %}
+                        <li>
+                            <span class="swatch" style="background: {{ member.color }}"></span>
+                            <span class="member-name{% if member.is_host %} is-host{% endif %}{% if member.profile_id == profile.id %} is-self{% endif %}">{{ member.name }}</span>
+                            · <span class="member-status {% if member.online %}is-online{% else %}is-offline{% endif %}">{% if member.online %}online{% else %}offline{% endif %}</span>
+                        </li>
+                    {% endfor %}
+                </ul>
+            </aside>
+        </section>
+        <script type="module" src="{{ url_for('static', filename='room.js') }}"></script>
+    {% else %}
+        <section class="card">
+            <h1>Summary</h1>
+            <p>Ended at <span class="local-time" data-ts="{{ room.end_at }}"></span></p>
+            <ul>
+                {% for member in members %}
+                    <li>
+                        <span class="swatch" style="background: {{ member.color }}"></span>
+                        <span class="member-name{% if member.is_host %} is-host{% endif %}{% if member.profile_id == profile.id %} is-self{% endif %}">{{ member.name }}</span>
+                    </li>
+                {% endfor %}
+            </ul>
+            {% if has_snapshot %}
+                <img class="snapshot-image" src="/r/{{ invite_code }}/snapshot.png" alt="Saved garden snapshot">
+            {% else %}
+                <canvas id="garden-canvas" aria-label="Final mushroom garden"></canvas>
+            {% endif %}
+            <p><a href="/r/{{ invite_code }}/snapshot.png">Download PNG</a></p>
+            <p><a href="/">Back home</a></p>
+        </section>
+        {% if not has_snapshot %}
+            <script type="module" src="{{ url_for('static', filename='room.js') }}"></script>
+        {% endif %}
+    {% endif %}
+
+    {% if view != "summary" %}
+        <script src="{{ url_for('static', filename='heartbeat.js') }}"></script>
+    {% endif %}
+    <script src="{{ url_for('static', filename='room-ui.js') }}"></script>
+{% endblock %}
