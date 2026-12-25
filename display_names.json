@@ -1,4 +1,25 @@
 {
-  "adjectives": ["hardworking"],
-  "mushrooms": ["fungus"]
+  "adjectives": ["hardworking",
+                  "smart",
+                  "academic",
+                  "bookish",
+                  "erudite",
+                  "focused",
+                  "scholarly",
+                  "rigorous",
+                  "studious",
+                  "assiduous",
+                  "inquisitive"],
+
+  "mushrooms": ["fungus", 
+                "portobello", 
+                "shiitake", 
+                "enoki", 
+                "mushroom", 
+                "shimeji", 
+                "nameko",  
+                "morel", 
+                "porcini",
+                "maitake",
+                "truffle"]
 }

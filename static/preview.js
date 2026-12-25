@@ -94,7 +94,7 @@ garden.setData(SAMPLE);
 document.querySelector("#download-preview")?.addEventListener("click", () => {
     const link = document.createElement("a");
     link.href = garden.exportPNG();
-    link.download = "study-room-preview.png";
+    link.download = "sh-tudy-shroom-preview.png";
     link.click();
 });
 
