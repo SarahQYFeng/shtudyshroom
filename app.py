@@ -580,8 +580,3 @@ def snapshot_png(invite_code):
 @app.route("/preview")
 def preview():
     return render_template("preview.html")
-
-
-@app.route("/credits")
-def credits():
-    return render_template("credits.html")

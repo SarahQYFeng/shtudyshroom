@@ -2,7 +2,7 @@
 
 {% block title %}Room · sh-tudy shroom{% endblock %}
 
-{% block body_class %}{% if view == "session" %}session-page{% endif %}{% endblock %}
+{% block body_class %}{% if view == "session" %}session-page{% elif view == "lobby" %}lobby-page{% endif %}{% endblock %}
 
 {% block head %}
     {% if view == "session" or (view == "summary" and not has_snapshot) %}
@@ -35,18 +35,21 @@
     ></div>
 
     {% if view == "lobby" %}
+        <form action="/r/{{ invite_code }}/exit" method="post" class="lobby-exit">
+            <button type="submit">Exit</button>
+        </form>
         <section class="card">
-            <h1>Lobby</h1>
+            <div class="lobby-header">
+                <h1>Lobby</h1>
+                <p>Start in <span id="lobby-countdown">--:--</span></p>
+            </div>
             <p>
                 Invite:
                 <a id="invite-link" href="/r/{{ invite_code }}">{{ request.url_root }}r/{{ invite_code }}</a>
                 <button type="button" id="copy-link">Copy link</button>
             </p>
-            <p>Automatic start in <span id="lobby-countdown">--:--</span></p>
             {% if room.selected_end_at %}
                 <p>Selected end time: <span class="local-time" data-ts="{{ room.selected_end_at }}"></span></p>
-            {% else %}
-                <p>No end time selected. Default plan is 100 minutes.</p>
             {% endif %}
 
             <ul id="member-list">
@@ -60,7 +63,7 @@
             </ul>
 
             {% if profile.id == room.host_profile_id %}
-                <form action="/r/{{ invite_code }}/settings" method="post" class="stack">
+                <form action="/r/{{ invite_code }}/settings" method="post" class="lobby-settings">
                     <label>
                         End time
                         <select name="end_at" id="end-at">
@@ -69,15 +72,12 @@
                             {% endfor %}
                         </select>
                     </label>
-                    <button type="submit">Save end time</button>
+                    <button type="submit">Confirm</button>
                 </form>
-                <form action="/r/{{ invite_code }}/start" method="post">
+                <form action="/r/{{ invite_code }}/start" method="post" class="lobby-start">
                     <button type="submit" {% if not room.selected_end_at %}disabled{% endif %}>Start</button>
                 </form>
             {% endif %}
-            <form action="/r/{{ invite_code }}/exit" method="post">
-                <button type="submit">Exit</button>
-            </form>
         </section>
     {% elif view == "session" %}
         <section class="session-stage">

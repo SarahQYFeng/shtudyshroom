@@ -116,12 +116,70 @@ button:hover {
     background-color: #826fcb;
 }
 
+body.lobby-page main {
+    margin-top: 3.8rem;
+}
+
+.lobby-exit {
+    position: fixed;
+    top: 5.1rem;
+    left: 1.5rem;
+    z-index: 3;
+}
+
+.lobby-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+}
+
+.lobby-header h1,
+.lobby-header p {
+    margin: 0;
+}
+
+.lobby-settings {
+    display: flex;
+    align-items: flex-end;
+    gap: 0.8rem;
+}
+
+.lobby-settings label {
+    flex: 1;
+}
+
+.lobby-settings select {
+    width: 100%;
+}
+
+.lobby-start {
+    display: flex;
+    justify-content: center;
+    margin-top: 0.8rem;
+}
+
+.lobby-start button {
+    width: 8.4rem;
+    background: #469500;
+}
+
+.lobby-start button:hover {
+    background-color: #826fcb;
+}
+
 .swatch {
     display: inline-block;
     width: 1.5rem;
     height: 1.5rem;
     border-radius: 999px;
     vertical-align: middle;
+}
+
+#member-list .swatch,
+.card ul .swatch {
+    width: 1rem;
+    height: 1rem;
 }
 
 .member-name.is-host {
@@ -221,14 +279,14 @@ body.session-page main {
 .session-stage .hud {
     position: relative;
     z-index: 1;
-    width: min(300px, calc(100% - 2rem));
+    width: min(380px, calc(100% - 2rem));
     margin: 1rem;
     background: rgb(240 240 240 / 0.9);
 }
 
 .session-stage .hud ul {
     margin: 0;
-    padding-left: 1.1rem;
+    padding-left: 0;
 }
 
 .timer {
