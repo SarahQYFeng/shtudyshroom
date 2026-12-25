@@ -5,3 +5,6 @@ flask_session/
 studyroom.db
 users.db
 .DS_Store
+snapshots/*.png
+tests/
+
